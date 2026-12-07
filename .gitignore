@@ -1,0 +1,12 @@
+# Builds produced by the agents at runtime
+missions/
+
+# Local process logs
+.logs/
+
+node_modules/
+.DS_Store
+
+# Local updater state: the GitHub token never leaves this machine
+.update-token
+.version

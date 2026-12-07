@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PROBE BUILD 2</title>
+  <meta name="description" content="An autonomous software company. Issue a directive, six agents scope, architect, build, verify and deliver it locally." />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NEXUS//WORKS" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="booting">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+
+  <div class="boot" id="boot" role="status" aria-label="System boot">
+    <div class="boot-inner">
+      <div class="boot-mark">◈</div>
+      <div class="boot-title">NEXUS<span>//</span>WORKS</div>
+      <div class="boot-sub">AUTONOMOUS SOFTWARE DIVISION · OS 4.2</div>
+      <ul class="boot-lines" id="bootLines">
+        <li>initialising agent runtime .......... <b>ok</b></li>
+        <li>mounting mission workspace ........... <b>ok</b></li>
+        <li>j.a.r.v.i.s. handshake ............... <b>accepted</b></li>
+        <li>roster :: nova · vector · forge · sentry · atlas</li>
+        <li>autonomous division online</li>
+      </ul>
+      <div class="boot-bar"><i></i></div>
+      <div class="boot-skip">click anywhere to skip</div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div class="brand-text">
+        <div class="brand-name">NEXUS<span>//</span>WORKS</div>
+        <div class="brand-sub">AUTONOMOUS SOFTWARE COMPANY</div>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="chip"><span class="dot live"></span><b id="chipAgents">06</b><span>AGENTS ONLINE</span></div>
+      <div class="chip"><span class="dot"></span><b id="chipMissions">00</b><span>MISSIONS</span></div>
+      <div class="chip mono" id="clock">--:--:--</div>
+      <button class="chip update-chip" id="updateChip" type="button" title="Check GitHub for a newer version">CHECK UPDATES</button>
+      <button class="chip install-chip hidden" id="installApp" type="button" title="Install NEXUS//WORKS as a desktop app">◈ INSTALL APP</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ---------------------------------------------------------- roster -->
+    <aside class="panel roster">
+      <div class="panel-head">
+        <h2>THE COMPANY</h2>
+        <span class="tag" id="rosterState">STANDBY</span>
+      </div>
+      <div class="roster-list" id="rosterList"></div>
+      <div class="roster-foot">
+        <span>CHAIN OF COMMAND</span>
+        <span>DIRECTOR → AGENTS</span>
+      </div>
+    </aside>
+
+    <!-- ----------------------------------------------------------- stage -->
+    <section class="panel stage">
+      <div class="stage-top">
+        <div class="reactor" id="reactor" aria-hidden="true">
+          <svg class="reactor-svg" viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="coreGlow">
+                <stop offset="0%" stop-color="#f7eedd" stop-opacity="0.9" />
+                <stop offset="45%" stop-color="#d0aa55" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#d0aa55" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle class="ring r1" cx="200" cy="200" r="188" />
+            <circle class="ring r2" cx="200" cy="200" r="168" />
+            <circle class="ring r3" cx="200" cy="200" r="132" />
+            <circle class="ring r4" cx="200" cy="200" r="104" />
+            <circle class="tick-ring" cx="200" cy="200" r="150" />
+            <circle class="core-glow" cx="200" cy="200" r="86" fill="url(#coreGlow)" />
+          </svg>
+          <div class="orbit-layer" id="orbit"></div>
+          <div class="core" id="core">
+            <span class="core-glyph" id="coreGlyph">◈</span>
+            <span class="core-stage" id="coreStage">IDLE</span>
+            <span class="core-pct mono" id="corePct">0%</span>
+          </div>
+        </div>
+
+        <div class="stage-meta">
+          <div class="stage-line">
+            <span class="stage-name" id="stageName">AWAITING DIRECTIVE</span>
+            <span class="tag" id="missionTag">NO MISSION</span>
+          </div>
+          <p class="stage-sub" id="stageSub">The division is idle. Issue a directive and six agents will take it from brief to verified local build.</p>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <div class="telemetry" id="telemetry">
+            <div><span>FILES</span><b class="mono" id="telFiles">0</b></div>
+            <div><span>LINES</span><b class="mono" id="telLines">0</b></div>
+            <div><span>CHECKS</span><b class="mono" id="telChecks">—</b></div>
+            <div><span>ELAPSED</span><b class="mono" id="telElapsed">00:00</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline" id="pipeline"></div>
+
+      <div class="brief" id="briefPanel">
+        <div class="brief-head">
+          <label for="briefInput">DIRECTIVE</label>
+          <span class="mono dim">agents write to ./missions/ on this machine</span>
+        </div>
+        <textarea id="briefInput" rows="3" spellcheck="false" placeholder="Describe the software you want built — e.g. &quot;Landing page for a coffee subscription roastery with clear pricing&quot;"></textarea>
+        <div class="brief-row">
+          <div class="examples" id="examples">
+            <button type="button" data-example="Landing page for a coffee subscription roastery with pricing and proof">landing page</button>
+            <button type="button" data-example="Task tracker for a two-person design studio, local first">task tracker</button>
+            <button type="button" data-example="JSON API for a book lending library with CRUD endpoints">json api</button>
+          </div>
+          <div class="tempo" id="tempo">
+            <button type="button" data-speed="0.55">RAPID</button>
+            <button type="button" data-speed="1" class="active">STANDARD</button>
+            <button type="button" data-speed="1.7">CINEMATIC</button>
+          </div>
+          <button class="cta" id="initiate">INITIATE BUILD</button>
+        </div>
+        <div class="choices hidden" id="briefChoices" role="group" aria-label="Pick what to build"></div>
+      </div>
+
+      <div class="mission-bar hidden" id="missionBar">
+        <div class="mission-bar-main">
+          <span class="tag" id="missionKind">BUILD</span>
+          <div>
+            <div class="mission-title" id="missionTitle">—</div>
+            <div class="mission-brief" id="missionBrief">—</div>
+          </div>
+        </div>
+        <button class="ghost-btn" id="newMission">NEW DIRECTIVE</button>
+      </div>
+
+      <div class="console-wrap">
+        <div class="console-head">
+          <span>AGENT CONSOLE</span>
+          <span class="mono" id="consoleState">IDLE</span>
+        </div>
+        <div class="console" id="console" role="log" aria-live="polite">
+          <div class="console-idle">
+            <span class="crosshair">⌖</span>
+            No active transmission. Issue a directive to open the channel.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- deliverables -->
+    <aside class="panel deliverables">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="files" type="button">DELIVERABLES</button>
+        <button class="tab" data-tab="archive" type="button">ARCHIVE</button>
+      </div>
+
+      <div class="tabpane" id="paneFiles">
+        <div class="file-head">
+          <span class="mono" id="folderName">missions/</span>
+          <span class="mono dim" id="fileCount">0 FILES</span>
+        </div>
+        <ul class="filelist" id="fileList">
+          <li class="empty-row">No artifacts yet.</li>
+        </ul>
+
+        <div class="viewer hidden" id="viewer">
+          <div class="viewer-head">
+            <button class="ghost-btn" id="viewerBack" type="button">← BACK</button>
+            <span class="mono" id="viewerPath">—</span>
+            <button class="ghost-btn" id="viewerCopy" type="button">COPY</button>
+          </div>
+          <pre class="viewer-body" id="viewerBody"></pre>
+        </div>
+
+        <div class="verify hidden" id="verify"></div>
+
+        <div class="delivery hidden" id="delivery"></div>
+      </div>
+
+      <div class="tabpane hidden" id="paneArchive">
+        <ul class="archivelist" id="archiveList">
+          <li class="empty-row">No missions archived.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span>NEXUS//WORKS · AUTONOMOUS DIVISION</span>
+    <span class="mono" id="linkState"><span class="dot live"></span>CHANNEL READY</span>
+    <span class="mono">NODE <span id="nodeVer">24</span> · ZERO DEPENDENCIES</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
